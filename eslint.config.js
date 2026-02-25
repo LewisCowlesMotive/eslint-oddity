@@ -1,5 +1,6 @@
 import globals from 'globals';
 import pluginJs from '@eslint/js';
+import { fixupConfigRules } from '@eslint/compat';
 import tseslint from 'typescript-eslint';
 import pluginReactConfig from 'eslint-plugin-react/configs/recommended.js';
 import prettierConfig from 'eslint-config-prettier';
@@ -8,9 +9,13 @@ import reactHooksPlugin from 'eslint-plugin-react-hooks';
 import reactCompiler from 'eslint-plugin-react-compiler'
 
 export default [
+  {
+    ignores: ['node_modules', 'gen', 'dist'],
+  },
   pluginJs.configs.recommended,
   ...tseslint.configs.recommended,
-  pluginReactConfig,
+  // @ts-expect-error eslint-plugin-react config typing is incompatible with @eslint/compat fixup signature.
+  ...fixupConfigRules(pluginReactConfig),
   prettierConfig,
   {
     files: ['**/*.{js,mjs,cjs,ts,jsx,tsx}'],
